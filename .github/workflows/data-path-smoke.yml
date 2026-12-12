@@ -12,7 +12,7 @@ on:
       - "requirements.txt"
       - ".github/workflows/data-path-smoke.yml"
   schedule:
-    - cron: "0 6 * * 1"   # Mondays 06:00 UTC — catches upstream drift weekly
+    - cron: "0 6 * * 1"   # Mondays 06:00 UTC - catches upstream drift weekly
   workflow_dispatch:
 
 jobs:
@@ -31,7 +31,7 @@ jobs:
         run: |
           if [ -z "$HF_TOKEN" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "No HF_TOKEN secret — skipping data-path smoke."
+            echo "No HF_TOKEN secret - skipping data-path smoke."
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi

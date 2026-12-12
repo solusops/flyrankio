@@ -8,9 +8,9 @@ website/data/
 agent/runs/transcript.txt
 # Datasets: block by default, keep only the anonymized starter slice
 data/**
-!data/
-!data/raw/
-!data/raw/content_refresh_anonymized.csv
+!/data/
+!/data/raw/
+!/data/raw/content_refresh_anonymized.csv
 data/processed/
 *.parquet
 *.zip

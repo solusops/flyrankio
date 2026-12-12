@@ -1,7 +1,7 @@
 name: personalize
 
 # Runs in copies made with "Use this template": rewrites every Colab badge so
-# notebooks open from — and save back to — YOUR repo, with the save dialog
+# notebooks open from - and save back to - YOUR repo, with the save dialog
 # pre-filled. Skipped on the shared starter repo; a no-op on every push after
 # the rewrite has happened. The rewrite commit carries [skip ci] so it does
 # not trigger a smoke-test run of its own.
@@ -32,7 +32,7 @@ jobs:
           # push workflow changes, and this file mentions the shared repo by name).
           files=$(grep -rl "$CANON" . --include='*.md' --include='*.ipynb' --exclude-dir=.github || true)
           if [ -z "$files" ]; then
-            echo "Badges already point at ${THIS_REPO} — nothing to do."
+            echo "Badges already point at ${THIS_REPO} - nothing to do."
             exit 0
           fi
           echo "$files" | while IFS= read -r f; do
