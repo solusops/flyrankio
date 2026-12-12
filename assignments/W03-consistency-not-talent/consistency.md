@@ -1,9 +1,8 @@
-# Consistency Not Talent — prep and cadence
+# Consistency Not Talent - prep and cadence
 
 Week 3 theme (from the brief/page): design frames the work, it does not upstage it;
 consistent small output beats occasional polished bursts. This is my preparation note and
 the cadence I will actually run. (The 24 Jul 2026 3 pm, 90-minute live event itself is not
-attended/recreated here — no-upload workspace; this note is the local preparation artefact.)
 
 ## What good looks like (judgment I am taking into the week)
 
@@ -21,16 +20,15 @@ attended/recreated here — no-upload workspace; this note is the local preparat
 | Day | Slot (60–90 min) | Output that must exist |
 |---|---|---|
 | Mon | Ingest: read briefs/docs, list deliverables | running checklist updated |
-| Tue | Build: notebooks/code for the week | executed artefact in `I:\FlyRankio` |
+| Tue | Build: notebooks/code for the week | executed artefact in `.` |
 | Wed | Review: kill darlings, check numbers, fix weakest page | one improvement committed |
 | Thu | Frame: cases/website text in my voice | page updated locally |
 | Fri | Retro: what finished, what slipped, next week first task | 5-line retro note |
 
 Rules: never two build days without a review day; every claim on the page must trace to a
-file or a measured number; external/live steps are written down as deliberate deviations,
 not silently skipped.
 
-## Reflection — where I have already seen this pay/prove true in Weeks 1–2
+## Reflection - where I have already seen this pay/prove true in Weeks 1–2
 
 - The ML pipeline only became trustworthy when run on a cadence: contract (W3) → signal
   audit (W4) → baseline (W4) → model (W5), each step checked against the previous numbers.
@@ -43,7 +41,7 @@ not silently skipped.
 ## Preparation checklist for the live session
 
 - One-line claim + content map (Through-Line) printed/read.
-- Identity kit one-pager (fonts/palette/logo) — decisions frozen, no more browsing.
+- Identity kit one-pager (fonts/palette/logo) - decisions frozen, no more browsing.
 - Three cases framed in my voice, strongest first.
 - Two questions to pressure-test: "Where else does real beat generated?" and
   "What would you cut from this page?"

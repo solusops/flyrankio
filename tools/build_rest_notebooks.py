@@ -15,7 +15,7 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.tree import DecisionTreeClassifier
 
 ROOT = Path(__file__).resolve().parent.parent
-ML = ROOT / "ml-track"
+ML = ROOT / "."
 RAW = ML / "data" / "raw" / "content_refresh_anonymized.csv"
 MARKER = "FILLED-REST-v1"
 
@@ -167,10 +167,10 @@ def main():
     nb = json.loads((ML / "work" / "notebooks" / "w01_research_question.ipynb").read_text(encoding="utf-8"))
     if not already(nb):
         nb["cells"][0]["source"] = ("".join(nb["cells"][0]["source"]).rstrip() +
-            f"\n\n<!-- {MARKER} -->\nLocal execution in I:\\FlyRankio (no portal submission under the no-upload rule).").splitlines(keepends=True)
-        set_md(nb, 1, f"""**Lane 2 — Refresh / Content Opportunity Scoring.**
+            f"\n\n<!-- {MARKER} -->\nLocal execution in . (no portal submission under the no-upload rule).").splitlines(keepends=True)
+        set_md(nb, 1, f"""**Lane 2 - Refresh / Content Opportunity Scoring.**
 
-Why this lane: it is the decision a search/content lead actually faces every week — which
+Why this lane: it is the decision a search/content lead actually faces every week - which
 of thousands of pages deserve limited editor time first? It also builds directly on the
 starter data (30,000 rows, 32 clients, trailing-90-day window) and on the sibling artefacts
 from Weeks 3–7 (data contract, signal audit, baseline queue, playbook), so the lane is not
@@ -184,7 +184,7 @@ print(f"label (trend_direction=='down') prevalence = {df0.assign(lab=(df0['trend
         set_md(nb, 3, f"""**Decision:** the order in which an editor refreshes pages this week.
 **Who acts:** a search/content lead with a backlog and capacity for roughly the top 50 pages.
 **Action:** refresh (update, expand, or rework content/quality signals) in ranked order,
-one reason code per page — e.g. `stale_visible_page → refresh`.
+one reason code per page - e.g. `stale_visible_page → refresh`.
 **Cost of a wrong call:** editor hours spent refreshing pages that were not declining,
 while genuinely decaying visible pages wait. That cost is why the metric is Precision@50
 (share of the top 50 that truly declined) rather than overall accuracy: the top of the
@@ -199,14 +199,14 @@ print(f"queue rows={len(q)}; top-50 impressions share = {q.head(50)['impressions
         age_txt = "; ".join(f"{i}: {pct(r['mean'])} declining (n={int(r['count'])})" for i, r in age_rates.iterrows())
         set_md(nb, 5, f"""Three real numbers from the starter CSV that make this lane worth pursuing:
 
-1. **Scale with structure:** {n_rows:,} rows across {n_clients} pseudonymised clients (trailing 90 days) — enough
+1. **Scale with structure:** {n_rows:,} rows across {n_clients} pseudonymised clients (trailing 90 days) - enough
    data to rank within and across clients, with a client-holdout design.
 2. **The target is common but not trivial:** {pct(prev)} of rows carry the declining label
    (`trend_direction == 'down'`). Common enough to learn from; far from deterministic.
 3. **A visible stale pocket exists:** {sv_n:,} rows are both stale (≥180 days since update) and
    visible (≥500 impressions/90d); {pct(sv_prev)} of them are labelled declining and they carry
-   {pct(sv_impr_share)} of all impressions. Age alone is not destiny — declining rates by
-   age tier: {age_txt} — which is precisely why a *scored* queue beats "refresh oldest first".""")
+   {pct(sv_impr_share)} of all impressions. Age alone is not destiny - declining rates by
+   age tier: {age_txt} - which is precisely why a *scored* queue beats "refresh oldest first".""")
         set_code(nb, 6, PREP_SRC + """
 df, X, y, is_test = load_prep()
 print(df.groupby('age_tier')['is_declining_label'].agg(['mean','count']).round(3).to_string())
@@ -214,10 +214,10 @@ sv = (df['days_since_last_update']>=180) & (df['impressions_90d']>=500)
 print(f"stale+visible: n={int(sv.sum())} declining={df.loc[sv,'is_declining_label'].mean():.3f} impressions share={df.loc[sv,'impressions_90d'].sum()/df['impressions_90d'].sum():.3f}")
 print(f"search_volume vs impressions corr (raw) = {df['search_volume'].corr(df['impressions_90d']):.4f}")
 """)
-        set_md(nb, 7, f"""**What I can claim (safe ladder):** *observed* — e.g. "in this panel {pct(sv_prev)} of
-stale-and-visible pages are labelled declining"; *measured* — model-vs-baseline Precision@50
-on a client holdout from the same split; *directional* — "staleness and visibility together
-are associated with decline in this dataset"; *decision-support* — "this ranked list is a
+        set_md(nb, 7, f"""**What I can claim (safe ladder):** *observed* - e.g. "in this panel {pct(sv_prev)} of
+stale-and-visible pages are labelled declining"; *measured* - model-vs-baseline Precision@50
+on a client holdout from the same split; *directional* - "staleness and visibility together
+are associated with decline in this dataset"; *decision-support* - "this ranked list is a
 review starting point for an editor".
 
 **What I will never claim:** causal proof ("refreshing will raise impressions"), that the
@@ -231,39 +231,39 @@ print(f"label prevalence (base rate) = {y.mean():.3f} -> a random top-50 would s
 """)
         nb["cells"][9]["source"] = ("""## Self-check
 
-- [x] Every section above is filled — markdown thinking AND the code that backs it
+- [x] Every section above is filled - markdown thinking AND the code that backs it
 - [x] The notebook runs top to bottom with no errors (executed locally with nbconvert)
 - [x] No client names, URLs, or private queries anywhere (pseudonymised client ids only)
 - [x] My claims use careful words: observed, measured, directional, decision-support
-- [x] Notebook saved under `ml-track/work/notebooks/` in the local workspace. Portal/repo-URL submission deliberately not done (no-upload rule).""").splitlines(keepends=True)
+- [x] Notebook saved under `work/notebooks/` in the local workspace. Portal/repo-URL submission deliberately not done (no-upload rule).""").splitlines(keepends=True)
         save(nb, ML / "work" / "notebooks" / "w01_research_question.ipynb")
 
     # ---------------- W06 ----------------
     nb = json.loads((ML / "work" / "notebooks" / "w06_validation_audit.ipynb").read_text(encoding="utf-8"))
     if not already(nb):
         nb["cells"][0]["source"] = ("".join(nb["cells"][0]["source"]).rstrip() +
-            f"\n\n<!-- {MARKER} -->\nLocal execution in I:\\FlyRankio (no portal submission under the no-upload rule). Paper: ml-track/docs/flyrank-seo-research-march-2026.pdf.").splitlines(keepends=True)
+            f"\n\n<!-- {MARKER} -->\nLocal execution in . (no portal submission under the no-upload rule). Paper: docs/flyrank-seo-research-march-2026.pdf.").splitlines(keepends=True)
         set_md(nb, 1, f"""Two findings from *The State of AI-Driven SEO in Numbers* (FlyRank, March 2026;
-341,701 pieces, 57 brands), read constructively — strengths first, then my questions.
+341,701 pieces, 57 brands), read constructively - strengths first, then my questions.
 
-**Finding A — ML appendix, growth classification (p.28).** Logistic regression reaches 71%
+**Finding A - ML appendix, growth classification (p.28).** Logistic regression reaches 71%
 holdout accuracy separating growing from declining pages; content age, days since update
 and days visible carry the largest coefficients. *Where does the label come from?* The paper
 is transparent that ML sits in an exploratory appendix and does not override direct
-portfolio comparisons (pp.1, 35) — good hygiene. *My questions:* (1) Is the split grouped
+portfolio comparisons (pp.1, 35) - good hygiene. *My questions:* (1) Is the split grouped
 by site/client, or random by page? A random split lets near-duplicate pages from the same
 site appear on both sides and inflates accuracy. (2) Accuracy next to what base rate? If
-~54% of pages are declining, 71% is a modest lift over always-say-declining — the paper's
+~54% of pages are declining, 71% is a modest lift over always-say-declining - the paper's
 own evidence standard (direct comparisons first) suggests reporting Precision@K at a
 working queue size, as my Week 5 does. (3) The label is a trailing-window trend proxy,
-not a future outcome — does the text keep "predicts growth" hedged to "separates in this
+not a future outcome - does the text keep "predicts growth" hedged to "separates in this
 snapshot"? Mostly yes; I would still soften the verb.
 
-**Finding B — Random Forest importance for health score (p.26).** Average position (~43%)
+**Finding B - Random Forest importance for health score (p.26).** Average position (~43%)
 and impressions (~32%) dominate, and the paper explicitly warns the health target is partly
 constructed from those inputs, so importance is descriptive, not causal. *My questions:*
 (1) Given the constructed target, should the chart be titled "what the model leaned on"
-rather than "what predicts health"? The caption largely does this — I would also print the
+rather than "what predicts health"? The caption largely does this - I would also print the
 target's construction next to the chart. (2) The same caution applies to my own Week-5
 permutation importance (days_with_impressions top): I now phrase it as model reliance,
 not levers.""")
@@ -282,11 +282,11 @@ the *grouped-by-client* split (Week 5 design) is the honest one.
 | Random rows (leaky) | {pct(r_prev)} | {rm['p20']:.2f} | {rm['p50']:.2f} | {rm['p100']:.2f} | {rm['auc']:.3f} | {rm['ap']:.3f} |
 | Grouped by client (honest) | {pct(g_prev)} | {gm['p20']:.2f} | {gm['p50']:.2f} | {gm['p100']:.2f} | {gm['auc']:.3f} | {gm['ap']:.3f} |
 
-Read: the grouped Precision@50 ({gm['p50']:.2f}) is the number I stand behind — it matches my Week-5
+Read: the grouped Precision@50 ({gm['p50']:.2f}) is the number I stand behind - it matches my Week-5
 run (Random Forest P@50 0.68 on the same client holdout). The random-split number is higher
 because the model recognises clients, not because it learned transferable signal; quoting it
 would over-claim. Note the grouped test prevalence ({pct(g_prev)}) is well below the overall
-{pct(prev)} — another reason Precision@50 must be read next to its base rate.""")
+{pct(prev)} - another reason Precision@50 must be read next to its base rate.""")
         set_code(nb, 4, PREP_SRC + """
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import roc_auc_score, average_precision_score
@@ -308,19 +308,19 @@ print(f"hard misses: 50 declining pages ranked lowest; median impressions={misse
 """)
         set_md(nb, 5, f"""Leakage audit on my final feature set (NUM 18 + CAT 8 dummies from Week 5):
 
-1. **Label-derived columns — EXCLUDED.** `trend_direction` (the label source) and
+1. **Label-derived columns - EXCLUDED.** `trend_direction` (the label source) and
    `trend_pct` are not in NUM/CAT. Proof test below: adding `trend_pct` to a depth-5 tree
-   jumps grouped-holdout Precision@50 from {leak_no['p50']:.2f} to {leak_yes['p50']:.2f} — a fake-perfect
+   jumps grouped-holdout Precision@50 from {leak_no['p50']:.2f} to {leak_yes['p50']:.2f} - a fake-perfect
    score, because the column is computed from the label window. This is the Week-3 trap,
    re-confirmed on the final pipeline.
-2. **Future / overlapping windows — EXCLUDED.** Last-30d and prev-30d columns
+2. **Future / overlapping windows - EXCLUDED.** Last-30d and prev-30d columns
    (`impressions_last_30d`, clicks/sessions splits, etc.) are not features; all features are
    trailing-90-day or static attributes knowable at decision time.
-3. **Decision-derived / product flags — baseline only, never features.** The Week-4 queue
+3. **Decision-derived / product flags - baseline only, never features.** The Week-4 queue
    reason codes and scores are outputs, not inputs. `provider_used`/`model_used` (which
-   system produced the content) are likewise excluded — they describe provenance, not
+   system produced the content) are likewise excluded - they describe provenance, not
    page state, and would leak editorial process into the score.
-4. **IDs — grouping/split only.** `content_id`/`client_id` never enter X; client_id defines
+4. **IDs - grouping/split only.** `content_id`/`client_id` never enter X; client_id defines
    the grouped split (the fix demonstrated in §2).
 5. **Residual risks I accept and disclose:** snapshot features are agency-side aggregates
    (no leakage path found, but provenance is taken from the data dictionary, not re-derived);
@@ -344,7 +344,7 @@ so editors should refresh the top 50 to stop traffic loss."
 **Rewritten in safe language:** "On a client holdout of this 30,000-row panel, my ranking's
 top 50 contained 68% pages labelled declining in the trailing window (Precision@50 0.68,
 vs 0.24 for a hand rule; grouped test prevalence 39.1%). Observed in this dataset, the
-queue is decision-support for prioritising editor review — it does not prove that
+queue is decision-support for prioritising editor review - it does not prove that
 refreshing those pages will change future impressions."
 
 | Unsafe word | Safe replacement used |
@@ -360,11 +360,11 @@ print("safe-claim check: banned cols in X =", [c for c in X.columns if c in ('tr
 """)
         nb["cells"][9]["source"] = ("""## Self-check
 
-- [x] Every section above is filled — markdown thinking AND the code that backs it
+- [x] Every section above is filled - markdown thinking AND the code that backs it
 - [x] The notebook runs top to bottom with no errors (executed locally with nbconvert)
 - [x] No client names, URLs, or private queries anywhere (pseudonymised client ids only)
 - [x] My claims use careful words: observed, measured, directional, decision-support
-- [x] Notebook saved under `ml-track/work/notebooks/` in the local workspace. Portal/repo-URL submission deliberately not done (no-upload rule).""").splitlines(keepends=True)
+- [x] Notebook saved under `work/notebooks/` in the local workspace. Portal/repo-URL submission deliberately not done (no-upload rule).""").splitlines(keepends=True)
         save(nb, ML / "work" / "notebooks" / "w06_validation_audit.ipynb")
 
     print(f"grouped {gm} prev={g_prev} | random {rm} prev={r_prev} | leak no={leak_no['p50']} yes={leak_yes['p50']}")

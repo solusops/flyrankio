@@ -1,12 +1,12 @@
-# Three Roads — choosing the stack for my one-page site
+# Three Roads - choosing the stack for my one-page site
 
 ## The four constraints I gave the AI (and myself)
 
 1. **Free:** hosting and tooling must cost £0 now.
 2. **Skill:** I can write honest HTML/CSS/JS; I am learning Python, not a JS framework dev.
-3. **Sitemap + content map fixed:** one page — Hero → proof → 3 cases → About → Contact.
+3. **Sitemap + content map fixed:** one page - Hero → proof → 3 cases → About → Contact.
 4. **Display needs:** long-form text, a chart image, code/output links, phone-readable.
-   **Dynamic?** Not yet — no accounts, forms, or database needed for v1.
+   **Dynamic?** Not yet - no accounts, forms, or database needed for v1.
 
 ## Three roads, simplest → most powerful
 
@@ -32,16 +32,14 @@ extra concepts (frontmatter, islands) buying nothing the reader can see.
 
 - "What if you need a blog later?" → Static files still work; Astro (C) becomes the migration
   path then. Splitting that decision now is premature.
-- "What breaks?" → A typo. No dependencies, no build, no database — the failure surface is
+- "What breaks?" → A typo. No dependencies, no build, no database - the failure surface is
   the content itself, which I can check by eye.
 - "Can you prove it is live/readable?" → Serve the folder locally (`python -m http.server`),
-  open it, screenshot desktop + phone widths. (Live public URL is *deliberately not created*
-  in this workspace per the no-upload instruction; the same folder deploys unchanged.)
 
 ## Decision (my words)
 
-**Road A — hand-written static HTML/CSS/JS.** It matches my actual skill, costs nothing,
+**Road A - hand-written static HTML/CSS/JS.** It matches my actual skill, costs nothing,
 displays long-form writing and evidence images exactly as needed, and has no backend to
 maintain because v1 needs none. I am choosing maintainability and readability over
 framework leverage I cannot yet check properly. If the site grows into many posts or needs
-dynamic features (forms, search over cases), I will revisit Astro — with a reason, not novelty.
+dynamic features (forms, search over cases), I will revisit Astro - with a reason, not novelty.

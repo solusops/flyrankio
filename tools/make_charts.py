@@ -1,6 +1,6 @@
 """Make real-evidence charts + generated connective textures + identity preview.
 
-Real data (verified in notebooks): client-holdout Precision@50 —
+Real data (verified in notebooks): client-holdout Precision@50 -
 baseline 0.24, logistic 0.40, decision tree (d5) 0.68, random forest 0.68;
 my W4 rule in-sample (descriptive only) 0.36.
 Generated connective textures are decoration only (see Kill Your Darlings curation).
@@ -29,7 +29,7 @@ for b, v in zip(bars, vals):
     ax.text(b.get_x() + b.get_width() / 2, v + 0.02, f"{v:.2f}", ha="center", fontweight="bold")
 ax.set_ylim(0, 0.82)
 ax.set_ylabel("Precision@50 (client holdout)")
-ax.set_title("Refresh-ranking models — same client holdout split\n*W4 rule is in-sample/descriptive, shown for honesty, not comparable head-to-head")
+ax.set_title("Refresh-ranking models - same client holdout split\n*W4 rule is in-sample/descriptive, shown for honesty, not comparable head-to-head")
 fig.tight_layout()
 fig.savefig(IMG / "ml-model-comparison.png", dpi=160)
 plt.close(fig)
@@ -64,7 +64,7 @@ try:
     f_body = ImageFont.truetype("arial.ttf", 30)
 except OSError:
     f_title = f_body = ImageFont.load_default()
-d.text((60, 50), "Identity Kit — Anshuman Singh", fill=(17, 24, 39), font=f_title)
+d.text((60, 50), "Identity Kit - Anshuman Singh", fill=(17, 24, 39), font=f_title)
 d.text((60, 130), "Headings: Space Grotesk · Body: Inter (Google Fonts, free)", fill=(17, 24, 39), font=f_body)
 swatches = [("Paper #FAF9F6", (250, 249, 246)), ("Ink #111827", (17, 24, 39)),
             ("Teal #0F766E", (15, 118, 110)), ("Amber #D97706", (217, 119, 6))]
@@ -76,7 +76,7 @@ for name, col in swatches:
 # monogram tile
 d.rounded_rectangle([60, 500, 200, 640], radius=28, fill=(15, 118, 110))
 d.text((92, 545), "AS", fill=(250, 249, 246), font=f_title)
-d.text((240, 555), "AS monogram — logo.svg / favicon.svg", fill=(17, 24, 39), font=f_body)
+d.text((240, 555), "AS monogram - logo.svg / favicon.svg", fill=(17, 24, 39), font=f_body)
 img.save(ROOT / "assignments" / "W03-identity-kit" / "identity-preview.png")
 
 print(f"Wrote chart + 2 textures to {IMG}")

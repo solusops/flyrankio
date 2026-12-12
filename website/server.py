@@ -1,4 +1,4 @@
-"""Local web server for website/ — static files + ONE dynamic feature (W06).
+"""Local web server for website/ - static files + ONE dynamic feature (W06).
 
 Dynamic feature: contact form. POST /api/contact (JSON) -> validated -> appended to
 data/submissions.jsonl. Also GET /api/stats (local page-view/submission counters, W07)
@@ -82,7 +82,7 @@ class Handler(SimpleHTTPRequestHandler):
             with LOCK:
                 return self._json(200, {"ok": True, "counts": _load_counts()})
         if path == "/api/contact":
-            return self._json(405, {"ok": False, "error": "method not allowed — use POST"})
+            return self._json(405, {"ok": False, "error": "method not allowed - use POST"})
         if path in ("/", "/index.html"):
             with LOCK:
                 c = _load_counts(); c["page_views"] = int(c.get("page_views", 0)) + 1; _save_counts(c)

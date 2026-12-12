@@ -1,4 +1,4 @@
-"""Build assignments/W08-show-it/demo.mp4 — 5 narrated segments (PIL cards + Windows SAPI TTS + ffmpeg).
+"""Build assignments/W08-show-it/demo.mp4 - 5 narrated segments (PIL cards + Windows SAPI TTS + ffmpeg).
 
 Offline/local only: System.Speech voices, no network, no uploads. If TTS fails for a
 segment, that segment falls back to a silent 30s card and the script says so.
@@ -25,7 +25,7 @@ SEGMENTS = [
     ("1 · The question",
      ["Editors: thousands of pages, time for ~50 this week.",
       "Which pages refresh first?",
-      "I built a ranked queue — and the checks that tell me whether to trust it."],
+      "I built a ranked queue - and the checks that tell me whether to trust it."],
      "Editors have thousands of pages, and time for maybe fifty this week. Which pages should they refresh first? I built a ranked queue, and, more importantly, the checks that tell me whether to trust it. Decision-support, measured on clients the model had never seen. I will show the queue, the chart, the guardrail, and one honest limitation. Everything you see runs locally, nothing is uploaded."),
     ("2 · Ask the workspace (live tool calls)",
      ["research_scout.py → MCP server (stdio)",
@@ -34,7 +34,7 @@ SEGMENTS = [
      "First question goes to the metrics file. Not memory: the tool call is on screen, the answer is extracted from the file this run, and it carries its citation. That is the pattern for the whole agent: search, read, compute, cite. If a file does not contain the answer, the scout says so, rather than inventing a plausible number. That refusal to guess is a feature, not a gap."),
     ("3 · The honest chart",
      ["Baseline rule 0.22 · Logistic 0.40 · Tree and Forest 0.68 (Precision@50).",
-      "Random split scored 0.98 — by recognising clients, not quality.",
+      "Random split scored 0.98 - by recognising clients, not quality.",
       "Grouped-by-client validation is the whole ballgame."],
      "On clients the model had never seen: the transparent baseline rule scores 0.22, logistic regression 0.40, and the decision tree and random forest tie at 0.68 at the top fifty cut. And here is the dishonest number to avoid: a random row split scored 0.98, by recognising clients, not quality. Grouped validation is the whole ballgame. The shallow tree ties the forest at fifty, which matters: when a readable model matches a black box at the working cut-off, prefer the one a lead can audit line by line."),
     ("4 · Guardrail, live",
@@ -45,7 +45,7 @@ SEGMENTS = [
     ("5 · One honest limitation + next build",
      ["Top-50 = 34 right, 16 wrong (~1 in 3 flags may be wrong).",
       "Every row: reason code + human check. Review list, not instruction.",
-      "Next: LLM planner swap — same guardrails, same eval cases."],
+      "Next: LLM planner swap - same guardrails, same eval cases."],
      "One honest limitation, on camera: even the best model is wrong about one in three top flags. So this queue is decision-support for human review. Every row carries its reason and its check. Anyone selling you certainty here is selling leakage. Next build: swap the rule-based planner for a language model planner. Same guardrails, same citations, same eval cases to prove it. The full paper and playbook regenerate every number from the notebooks, so a reviewer can rerun the whole chain in one sitting. Thank you for watching."),
 ]
 
@@ -89,7 +89,7 @@ def make_frame(idx, title, bullets, image_path=None):
         chart.thumbnail((520, 430))
         img.paste(chart, (W - 545, 165))
     d.rectangle([0, H - 56, W, H], fill=INK)
-    d.text((48, H - 42), "FlyRankio demo · Research Scout · narrated locally (offline TTS)", fill=PAPER, font=font(22))
+    d.text((48, H - 42), "FlyRank demo · Research Scout · narrated locally (offline TTS)", fill=PAPER, font=font(22))
     p = BUILD / f"frame{idx}.png"
     img.save(p)
     return p

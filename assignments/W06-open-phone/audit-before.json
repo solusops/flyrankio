@@ -31,14 +31,14 @@
       "anchor_target_exists": true
     },
     {
-      "href": "mailto:anshuman.su.dev@gmail.com?subject=20-minute%20review%20of%20a%20ranked%20refresh%20queue",
+      "href": "mailto:<owner-email>?subject=20-minute%20review%20of%20a%20ranked%20refresh%20queue",
       "text": "book a 20-minute review of a ranked queue built from your co",
       "kind": "mailto",
       "anchor_target_exists": null
     },
     {
-      "href": "mailto:anshuman.su.dev@gmail.com",
-      "text": "anshuman.su.dev@gmail.com",
+      "href": "mailto:<owner-email>",
+      "text": "<owner-email>",
       "kind": "mailto",
       "anchor_target_exists": null
     }

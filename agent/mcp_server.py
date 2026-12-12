@@ -1,6 +1,6 @@
 """FL-05 MCP server (mcp 2.x MCPServer, stdio transport).
 
-Workspace-scoped tools over I:\\FlyRankio only. Run standalone:
+Workspace-scoped tools over . only. Run standalone:
   uv run python agent/mcp_server.py
 or via the scout client (agent/research_scout.py), which spawns it over stdio.
 """
@@ -14,7 +14,7 @@ from mcp.server.mcpserver import MCPServer
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {".venv", "__pycache__", ".git", "node_modules"}
 
-mcp = MCPServer("flyrankio-scout", instructions="Read-only scout tools over the FlyRankio workspace. Paths must stay inside the workspace.")
+mcp = MCPServer("flyrankio-scout", instructions="Read-only scout tools over the this workspace. Paths must stay inside the workspace.")
 
 
 def _scoped(path_str: str) -> Path:
@@ -46,7 +46,7 @@ def list_files(suffix: str = ".md", limit: int = 100) -> str:
 
 @mcp.tool()
 def read_file(path: str, max_chars: int = 4000) -> str:
-    """Read a workspace text file (path inside FlyRankio only), truncated to max_chars."""
+    """Read a workspace text file (path inside this repo only), truncated to max_chars."""
     p = _scoped(path)
     if not p.exists() or not p.is_file():
         return f"NOT FOUND: {path}"

@@ -7,7 +7,7 @@ Deterministic, extractive, local-only. Turns a Markdown source into a short brie
   review     flag problems: no H1, very short, many empty sections
   format     write a Markdown brief to workflow/outputs/
 
-Usage (from I:\\FlyRankio):
+Usage (from .):
   uv run python workflow/run_workflow.py <file.md> [<file2.md> ...]
 """
 from __future__ import annotations
@@ -83,7 +83,7 @@ def review(p: Path, syn: dict) -> list[str]:
     if syn["words"] < 300:
         flags.append(f"Very short source ({syn['words']} words).")
     if not syn["evidence"]:
-        flags.append("No number-bearing evidence lines — brief is qualitative only.")
+        flags.append("No number-bearing evidence lines - brief is qualitative only.")
     body = [ln for ln in p.read_text(encoding="utf-8", errors="replace").splitlines() if ln.strip()]
     if len(body) < 10:
         flags.append("Fewer than 10 non-empty lines.")

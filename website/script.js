@@ -43,7 +43,7 @@
       return res.json().then(function (body) { return { ok: res.ok, body: body }; });
     }).then(function (r) {
       if (r.ok) {
-        status.textContent = "Thanks — message received (reference " + r.body.id + ").";
+        status.textContent = "Thanks - message received (reference " + r.body.id + ").";
         form.reset();
       } else {
         status.textContent = "Could not send: " + (r.body.error || "please check the fields and try again.");

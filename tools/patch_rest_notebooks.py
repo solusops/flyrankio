@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-ML = ROOT / "ml-track"
+ML = ROOT / "."
 df = pd.read_csv(ML / "data" / "raw" / "content_refresh_anonymized.csv")
 for c in ["days_since_last_update", "impressions_90d"]:
     df[c] = pd.to_numeric(df[c], errors="coerce").fillna(0)
@@ -29,11 +29,11 @@ old_end = src.index("\n", src.index("older first", old_start)) if "older first" 
 # replace from point 3 to end of that paragraph (next blank line after point 3 block)
 tail = src[old_start:]
 cut = tail.find("\n\n")
-new_para = (f"3. **Staleness needs visibility to matter — and extreme staleness is rare:** only "
+new_para = (f"3. **Staleness needs visibility to matter - and extreme staleness is rare:** only "
             f"{n_stale180} of 30,000 rows are ≥180 days since update at all. Under the strict "
             f"Week-4 rule (≥180d and ≥500 impressions) just {n180} rows qualify ({p180:.0%} labelled "
             f"declining, {s180:.1%} of impressions). Loosening to ≥90d & ≥500 impressions gives "
-            f"{n90:,} rows ({p90:.0%} declining, {s90:.1%} of impressions) — a pocket worth ranking, "
+            f"{n90:,} rows ({p90:.0%} declining, {s90:.1%} of impressions) - a pocket worth ranking, "
             f"but defined by the *combination*, not age alone. Age tiers alone decline "
             f"non-monotonically (see code), which is precisely why a *scored* queue beats "
             f"\"refresh oldest first\".")

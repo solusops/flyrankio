@@ -1,6 +1,6 @@
 import json, sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-p = 'ml-track/work/notebooks/w05_model.ipynb'
+p = 'work/notebooks/w05_model.ipynb'
 nb = json.load(open(p, encoding='utf-8'))
 old = 'for c in NUM + ["impressions_90d","trend_pct"]:'
 new = ('for c in ["search_volume","competition","cpc","word_count","char_count","impressions_90d","clicks_90d",'

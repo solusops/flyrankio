@@ -1,4 +1,4 @@
-# Identity Kit — Anshuman Singh (decided once, Week 3)
+# Identity Kit - Anshuman Singh (decided once, Week 3)
 
 **Type:** Space Grotesk for headings, Inter for body (both free on Google Fonts).
 **Palette:** paper `#FAF9F6` · ink `#111827` · main teal `#0F766E` · accent amber `#D97706`.

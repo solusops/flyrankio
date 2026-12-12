@@ -31,8 +31,8 @@
       "anchor_target_exists": true
     },
     {
-      "href": "mailto:anshuman.su.dev@gmail.com",
-      "text": "anshuman.su.dev@gmail.com",
+      "href": "mailto:<owner-email>",
+      "text": "<owner-email>",
       "kind": "mailto",
       "anchor_target_exists": null
     }

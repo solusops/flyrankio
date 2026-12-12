@@ -31,10 +31,10 @@
       "anchor_target_exists": true
     },
     {
-      "href": "mailto:anshuman.su.dev@gmail.com",
-      "text": "anshuman.su.dev@gmail.com",
-      "kind": "mailto",
-      "anchor_target_exists": null
+      "href": "#contact",
+      "text": "the site owner",
+      "kind": "anchor",
+      "anchor_target_exists": true
     }
   ],
   "images": [

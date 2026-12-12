@@ -1,5 +1,5 @@
 """Fill FlyRank ML skeleton notebooks with real answers/code, ready to execute.
-Run from I:\\FlyRankio:  uv run python tools/build_ml_notebooks.py
+Run from .:  uv run python tools/build_ml_notebooks.py
 The notebooks themselves are then executed with:
   uv run jupyter nbconvert --to notebook --execute --inplace <path>
 """
@@ -7,7 +7,7 @@ import json, sys
 from pathlib import Path
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
-ROOT = Path('ml-track')
+ROOT = Path('.')
 PATH_HELPER = """from pathlib import Path
 import pandas as pd, numpy as np
 
@@ -46,7 +46,7 @@ def set_src(cell, text):
 
 def append_md(nb, idx, text):
     c = nb['cells'][idx]
-    set_src(c, src(c).rstrip() + '\n\n**Answer —** ' + text + '\n')
+    set_src(c, src(c).rstrip() + '\n\n**Answer -** ' + text + '\n')
 
 
 def set_code(nb, idx, code):
@@ -76,7 +76,7 @@ def precision_at_k(y, score, k):
 # ---------------------------------------------------------------- ML-01 nb01
 p = ROOT / 'notebooks/01_first_look_and_discovery.ipynb'
 nb = load(p)
-set_src(nb['cells'][17], '''# Your turn — Discovery A variant + a belief of my own:
+set_src(nb['cells'][17], '''# Your turn - Discovery A variant + a belief of my own:
 # "Older pages are more likely to be declining." Test vs age_tier.
 df2 = pd.read_csv("data/raw/content_refresh_anonymized.csv")
 df2["is_declining"] = (df2["trend_direction"].astype(str).str.lower() == "down").astype(int)
@@ -98,7 +98,7 @@ save(p, nb)
 p = ROOT / 'work/notebooks/w02_ml_task_framing.ipynb'
 nb = load(p)
 append_md(nb, 1, '**Ranking / scoring (binary classification scored and ranked).** The output '
-                 'FlyRank acts on is an ordered review queue — "fix these pages first" — so the '
+                 'FlyRank acts on is an ordered review queue - "fix these pages first" - so the '
                  'model must score every page and rank them; the editor capacity question is '
                  '"who is in the top 50?", not just yes/no per page.')
 set_code(nb, 2, PATH_HELPER + '''
@@ -109,7 +109,7 @@ print("task: binary scoring of is_declining_label, consumed as a ranked queue")
 ''')
 append_md(nb, 3, '**Target: `is_declining_label` = 1 when `trend_direction == "down"`** '
                  '(impressions last-30d vs prev-30d fell >20%). It is an *observed outcome* '
-                 'derived from measured windows — a defined rule over real measurements, not a '
+                 'derived from measured windows - a defined rule over real measurements, not a '
                  'human judgement label. `trend_direction`/`trend_pct` define it, so they are '
                  'label sources and are **never** features. Positive rate here: 54.2% (16,262/30,000).')
 set_code(nb, 4, PATH_HELPER + '''
@@ -117,7 +117,7 @@ df["is_declining_label"] = (df["trend_direction"].astype(str).str.lower() == "do
 print("positive rows:", int(df["is_declining_label"].sum()), " rate:", round(df["is_declining_label"].mean(), 4))
 print("label source columns (excluded from features): trend_direction, trend_pct")
 ''')
-append_md(nb, 5, '**Precision@50** — of the 50 pages the ranking puts first, what share are '
+append_md(nb, 5, '**Precision@50** - of the 50 pages the ranking puts first, what share are '
                  'actually declining? It matches the real constraint (an editor can only review '
                  'so many pages first). "Good" is relative to the hand-rule baseline at 0.24 on '
                  'the client holdout (notebook 01 measured 0.68 for the learned model there). '
@@ -143,11 +143,11 @@ print("shape:", df.shape, "| unique content_id:", df["content_id"].nunique(),
 df[cols].head(8)
 ''')
 append_md(nb, 9, '**Why ML beats a fixed rule here:** decline is an interaction pattern, not a '
-                 'threshold — visibility, staleness, position, CTR and engagement combine '
+                 'threshold - visibility, staleness, position, CTR and engagement combine '
                  'non-linearly (a stale page nobody sees and a fresh page losing position need '
                  'different actions). The measured gap on the client holdout says the same '
                  'thing: hand rule Precision@50 0.24 vs learned model 0.68 (notebook 01). The '
-                 'rule stays as the baseline to beat — and for explainable reason codes.')
+                 'rule stays as the baseline to beat - and for explainable reason codes.')
 set_code(nb, 10, PATH_HELPER + '''
 import json
 res_path = ROOT / "outputs" / "model_results.json"
@@ -157,7 +157,7 @@ if res_path.exists():
           "| logistic:", res["models"]["logistic_regression"]["precision_at_50"],
           "| random forest:", res["models"]["random_forest"]["precision_at_50"])
 else:
-    print("run scripts/run_all.py first — measured gap expected: baseline ~0.24 vs RF ~0.68")
+    print("run scripts/run_all.py first - measured gap expected: baseline ~0.24 vs RF ~0.68")
 ''')
 save(p, nb)
 
@@ -169,7 +169,7 @@ append_md(nb, 1, '**One row = one pseudonymised content item for one client in t
                  'report_date × client × content). Window: every row in this slice has '
                  '`content_age_days >= 90` and ≥1 impression; metrics are trailing-90d aggregates '
                  'ending at export. I contract on this slice locally and keep the warehouse '
-                 'queries (below) ready for the gated release — no token/account was created in '
+                 'queries (below) ready for the gated release - no token/account was created in '
                  'this local workspace.')
 set_code(nb, 2, PATH_HELPER + '''
 df = pd.read_csv(DATA)
@@ -209,12 +209,12 @@ feat.head(8)
 append_md(nb, 5, 'Three verification queries (DuckDB over the local slice; the warehouse versions swap '
                  'the CSV for `read_parquet(..., hive_partitioning)` on month=2026-03 and filter '
                  'flags with `IS TRUE`, e.g. `WHERE ga4_data_available IS TRUE`): '
-                 '**Q1 grain** — row count equals distinct `content_id` (no duplicates); '
-                 '**Q2 slice** — row count + per-client counts + age/window span; '
-                 '**Q3 availability** — how many rows survive an "available & visible" filter '
+                 '**Q1 grain** - row count equals distinct `content_id` (no duplicates); '
+                 '**Q2 slice** - row count + per-client counts + age/window span; '
+                 '**Q3 availability** - how many rows survive an "available & visible" filter '
                  '(local analogue of `IS TRUE`: sessions present and impressions ≥ 100). '
                  'Then the deliberate leak: scoring with `trend_pct` (the label\'s own input) '
-                 'jumps to a perfect top-50 — shown, then deleted.')
+                 'jumps to a perfect top-50 - shown, then deleted.')
 set_code(nb, 6, PATH_HELPER + '''
 import duckdb
 con = duckdb.connect()
@@ -234,13 +234,13 @@ print("\\nLEAK DEMO (deliberate): Precision@50 using trend_pct =", round(top["is
 del leak_score
 print("leak column deleted. Honest scores never touched trend_pct/trend_direction.")
 ''')
-append_md(nb, 7, '**Limits of this slice:** (1) It is a 30k teaching snapshot, not the 79M-row panel — '
+append_md(nb, 7, '**Limits of this slice:** (1) It is a 30k teaching snapshot, not the 79M-row panel - '
                  'per-client history depth and NA/zero-filled early GA4 rows cannot be audited here; '
                  '(2) `avg_position = 0` means no data (1,205 rows), not rank zero; '
                  '(3) word_count is missing for 28.3% of keyword articles and systematically by '
                  'content_type, so blind fills would inject a category signal; '
                  '(4) the `_sample`/final-month trap: never develop label logic on the last month; '
-                 '(5) warehouse access needs the owner\'s HF READ token — prepared SQL is in section 3, '
+                 '(5) warehouse access needs the owner\'s HF READ token - prepared SQL is in section 3, '
                  'no token was created in this local workspace.')
 set_code(nb, 8, PATH_HELPER + '''
 df = pd.read_csv(DATA)
@@ -275,7 +275,7 @@ t1 = (df.groupby(stale_bins, observed=True)
         .agg(n=("is_declining_label","size"), declining_rate=("is_declining_label","mean"),
              median_impressions=("impressions_90d","median")).round(4))
 print(t1.to_string())
-print("VERDICT (staleness): MIXED — 0-30d 51.1% (n=20,480) vs 91-180d 61.1% (n=9,171) supports the")
+print("VERDICT (staleness): MIXED - 0-30d 51.1% (n=20,480) vs 91-180d 61.1% (n=9,171) supports the")
 print("refresh-flag story, but 181+ collapses to tiny-n, near-invisible pages (median impr 16-2).")
 
 print("\\n== Signal 2 (flag-linked: volume behind quick-win) ==")
@@ -284,7 +284,7 @@ vol_bins = pd.cut(df["impressions_90d"], bins=[-1,99,299,2999,29999,10**12],
 t2 = (df.groupby(vol_bins, observed=True)
         .agg(n=("is_declining_label","size"), declining_rate=("is_declining_label","mean")).round(4))
 print(t2.to_string())
-print("VERDICT (volume): MIXED — decline peaks at mid-volume 100-2,999 (~61%) and falls at both")
+print("VERDICT (volume): MIXED - decline peaks at mid-volume 100-2,999 (~61%) and falls at both")
 print("tails (1-99: 38.9%; 30,000+: 46.2%). 'More volume = more likely declining' is false as stated;")
 print("mid-volume visibility is the risk band. Both verdicts are measured on this slice only.")
 ''')
@@ -329,13 +329,13 @@ out.head(10).to_string(index=False)
 ''')
 append_md(nb, 5, 'Top-20 reviewed row by row in the code cell below: action, reason code, why it is '
                  'there (its own numbers), and what would make the pick wrong. Portal asks for '
-                 'top-10; this skeleton reviews top-20 — the first 10 rows are the required review.')
+                 'top-10; this skeleton reviews top-20 - the first 10 rows are the required review.')
 set_code(nb, 6, PATH_HELPER + '''
 out = pd.read_csv(ROOT / "work" / "outputs" / "baseline_action_score.csv")
 wrong_map = {
  "stale_visible_page": "decline is seasonal/one-off, or the page is stale because it is finished evergreen",
  "low_ctr_visible_page": "low CTR is intent mismatch (wrong audience), not a refreshable snippet problem",
- "page_one_decay_risk": "position is stable in the warehouse daily data — snapshot position is noise",
+ "page_one_decay_risk": "position is stable in the warehouse daily data - snapshot position is noise",
  "thin_visible_page": "thin is correct for this intent (qoq/definition page); expanding adds fluff",
  "general_refresh_review": "high visibility alone: page may be healthy and merely large",
 }
@@ -346,10 +346,10 @@ for _, r in out.head(20).iterrows():
           f"what would make it wrong: {wrong_map[r['reason_code']]}")
 ''')
 append_md(nb, 7, '**Weak picks:** ranks 41–50 in the queue printout below are the weakest of the '
-                 'reviewed set — mostly `general_refresh_review` rows carried by visibility alone, '
+                 'reviewed set - mostly `general_refresh_review` rows carried by visibility alone, '
                  'several not actually declining (in-sample). That is the honest tail of any '
                  'top-50 queue and exactly what ML-08 must beat on the holdout. '
-                 '**Leakage check:** the score\'s input list is printed below — no `trend_direction`, '
+                 '**Leakage check:** the score\'s input list is printed below - no `trend_direction`, '
                  '`trend_pct`, or last/prev-30d columns; IDs are carried for joining only.')
 set_code(nb, 8, PATH_HELPER + '''
 out = pd.read_csv(ROOT / "work" / "outputs" / "baseline_action_score.csv")
@@ -364,11 +364,11 @@ save(p, nb)
 p = ROOT / 'work/notebooks/w05_model.ipynb'
 nb = load(p)
 append_md(nb, 1, '**Method choice: compare Logistic Regression, a depth-5 Decision Tree, and a '
-                 'Random Forest (200 trees, depth 10) — same feature matrix and client holdout as '
-                 'the starter pipeline — and report permutation importance for the forest.** '
+                 'Random Forest (200 trees, depth 10) - same feature matrix and client holdout as '
+                 'the starter pipeline - and report permutation importance for the forest.** '
                  'Why this menu fits the lane: the decision is a ranked shortlist (scoring/ranking), '
                  'the relationship is expected to be non-linear interactions (visibility × staleness × '
-                 'position), and the consumer needs reasons — the tree/forest importances plus the '
+                 'position), and the consumer needs reasons - the tree/forest importances plus the '
                  'Week-4 reason codes give that. Gradient boosting is deliberately not used: the '
                  'starter menu flags it "where safe", and with a 54% base rate and duplicated-window '
                  'risk in the snapshot, the honest gain must come from split discipline first.')
@@ -377,10 +377,10 @@ print("menu: logistic_regression | decision_tree(depth=5) | random_forest(200 tr
 print("selection metric: Precision@50 on the client holdout (editor capacity), then avg precision / ROC-AUC")
 print("interpretation: permutation importance on the RF + top-50 false-positive analysis")
 ''')
-append_md(nb, 3, '**Split: client holdout, identical construction to `scripts/03_train_model.py`** — '
+append_md(nb, 3, '**Split: client holdout, identical construction to `scripts/03_train_model.py`** - '
                  'permute the 32 client ids with `rng(42)`, hold out the first 20% (6 clients) as '
                  'test, train on the other 26. Same pages from a client never appear in both sides, '
-                 'so the score estimates transfer to a *new* client\'s content — the decision FlyRank '
+                 'so the score estimates transfer to a *new* client\'s content - the decision FlyRank '
                  'actually faces. A random row split would leak client style and flatter the result.')
 set_code(nb, 4, PATH_HELPER + '''
 df = pd.read_csv(DATA)
@@ -406,7 +406,7 @@ print("label rate train/test:", round(df.loc[~is_test,"is_declining_label"].mean
 print("(matches pipeline: 27,675 train / 2,325 test)")
 ''')
 append_md(nb, 5, 'Trained below on the train clients only; **my Week-4 baseline score is recomputed '
-                 'with its exact formula and scored on the same test rows** — same data, same split, '
+                 'with its exact formula and scored on the same test rows** - same data, same split, '
                  'same Precision@k. Table first, interpretation after.')
 set_code(nb, 6, PATH_HELPER + BASELINE_FN + '''
 import json
@@ -473,7 +473,7 @@ append_md(nb, 7, 'Errors are read from the forest\'s test top-50 in the cell bel
                  '(measured, will be quantified in outputs):** the model\'s edge over the Week-4 rule '
                  'comes from interactions (visibility breadth `days_with_impressions`, position, age) '
                  'rather than any single threshold; its top-50 mistakes are visible-but-stable pages '
-                 'the snapshot scores look declining-like — the exact population a human reviewer '
+                 'the snapshot scores look declining-like - the exact population a human reviewer '
                  'exists for. Complexity is not rewarded for its own sake: if the depth-5 tree matches '
                  'the forest on Precision@50, prefer the tree\'s readability.')
 set_code(nb, 8, PATH_HELPER + '''
@@ -490,7 +490,7 @@ cols = ["impressions_90d","days_since_last_update","avg_position","ctr","days_wi
 print("\\nmedian profile  TP vs FP:")
 print(pd.DataFrame({"TP_median": tp[cols].median(), "FP_median": fp[cols].median()}).round(2).to_string())
 missed = test[(test["is_declining_label"]==1)].nsmallest(5, "rf_score")
-print("\\n5 declining pages the model ranks lowest (hard misses) — profile:")
+print("\\n5 declining pages the model ranks lowest (hard misses) - profile:")
 print(missed[["impressions_90d","days_since_last_update","avg_position","ctr","content_age_days"]].to_string(index=False))
 ''')
 save(p, nb)

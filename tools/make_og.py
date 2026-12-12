@@ -18,7 +18,7 @@ except OSError:
 d.text((64, 70), "AS", fill=(250, 249, 246), font=f_big)
 d.text((64, 180), "Ranked refresh queues", fill=(250, 249, 246), font=f_big)
 d.text((64, 260), "from search data", fill=(250, 249, 246), font=f_big)
-d.text((64, 370), "Which pages to fix first — and how often the ranking is right.", fill=(250, 249, 246), font=f_med)
+d.text((64, 370), "Which pages to fix first - and how often the ranking is right.", fill=(250, 249, 246), font=f_med)
 d.text((64, 540), "Anshuman Singh  ·  Precision@50 0.68 on unseen clients (baseline 0.24)", fill=(250, 249, 246), font=f_small)
 img.save(out)
 print("wrote", out, out.stat().st_size, "bytes")

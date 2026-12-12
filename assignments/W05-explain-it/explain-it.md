@@ -1,4 +1,4 @@
-# Explain It Like You Built It — the sticky header + nav highlighting
+# Explain It Like You Built It - the sticky header + nav highlighting
 
 **The piece:** the top bar of my website (`website/index.html` + `style.css` + `script.js`).
 A bar stays pinned at the top while you scroll, gains a shadow once you move, underlines
@@ -15,21 +15,21 @@ Imagine a book with a ribbon bookmark tied to the top of every page. Wherever yo
 it, the ribbon is there showing the chapter names.
 
 - **The skeleton (HTML)** is the book itself: header first, then Hero, Work, About,
-  Contact — in that order, like chapters. The links in the header are just chapter names.
+  Contact - in that order, like chapters. The links in the header are just chapter names.
 - **The pin (CSS `position: sticky`)** is the ribbon trick. Normally content scrolls away,
   but "sticky" means: scroll with the page until you hit the top edge, then stop and stay
   pinned there. One line of CSS does the whole trick.
-- **The "don't cover the title" fix (`scroll-margin-top`)** — when you tap "Work", the
+- **The "don't cover the title" fix (`scroll-margin-top`)** - when you tap "Work", the
   browser jumps so Work's title sits at the very top of the screen… which is exactly where
   the pinned bar now lives, hiding the title. The fix is a spacer: "leave 96 pixels of
   headroom when you jump." That was the bug; the spacer is the repair.
-- **The shadow (CSS class + a whisper of JavaScript)** — when you start scrolling, the JS
+- **The shadow (CSS class + a whisper of JavaScript)** - when you start scrolling, the JS
   adds a class called `scrolled`; CSS turns that into a soft shadow so the bar looks
   lifted off the page. Remove the class at the top and the shadow goes.
-- **The underline that follows you (scrollspy)** — the other JS job. On each scroll tick it
+- **The underline that follows you (scrollspy)** - the other JS job. On each scroll tick it
   asks, for Work, About, Contact in order: "has this section's top reached my eyeline?"
   The last one that has is "current", and its nav link gets underlined. When you are back
-  at the hero, none is current and no link is underlined — correct.
+  at the hero, none is current and no link is underlined - correct.
 
 ## The three jobs, side by side
 
@@ -51,4 +51,4 @@ it, the ribbon is there showing the chapter names.
 1. Why does the bar not cover the section title after a jump? (scroll-margin-top headroom)
 2. Which file would you change to restyle the underline? (`style.css`, the `nav a.active` rule)
 3. What breaks if JavaScript is off? (Only the shadow + underlining go; pin, jumps and
-   content all still work — the JS is enhancement, not foundation. That order is deliberate.)
+   content all still work - the JS is enhancement, not foundation. That order is deliberate.)

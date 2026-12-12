@@ -2,7 +2,7 @@ import sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 import pandas as pd, numpy as np
 pd.set_option('display.width', 200)
-df = pd.read_csv('ml-track/data/raw/content_refresh_anonymized.csv')
+df = pd.read_csv('data/raw/content_refresh_anonymized.csv')
 df['is_declining'] = (df['trend_direction'].astype(str).str.lower() == 'down').astype(int)
 print('rows', len(df), 'declining rate', df['is_declining'].mean().round(4))
 print('\n-- days_since_last_update buckets vs declining --')

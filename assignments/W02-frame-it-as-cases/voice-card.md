@@ -1,4 +1,4 @@
-# Voice card — Anshuman Singh
+# Voice card - Anshuman Singh
 
 **direct, warm, plain-spoken, evidence-first, no buzzwords**
 

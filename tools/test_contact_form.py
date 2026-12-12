@@ -1,4 +1,4 @@
-"""W07 Break Your Own Site — contact-form break tests against the REAL server.
+"""W07 Break Your Own Site - contact-form break tests against the REAL server.
 
 Spawns website/server.py on a free port with a temp data dir, runs abuse cases,
 writes assignments/W07-break-site/test-results.json, exits non-zero on any failure.
