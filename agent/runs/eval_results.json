@@ -1,0 +1,88 @@
+[
+  {
+    "case": "E1",
+    "question": "Random Forest Precision@50 on client holdout?",
+    "answer": "Random Forest Precision@50 = 0.68 on the client holdout [ml-track/work/outputs/w05_model_metrics.json]",
+    "calls": [
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "ml-track/work/outputs/w05_model_metrics.json",
+          "max_chars": 3500
+        },
+        "result_preview": "[\n  {\n    \"model\": \"my_w04_baseline\",\n    \"precision_at_20\": 0.15,\n    \"precision_at_50\": 0.22,\n    \"precision_at_100\": 0.34,\n    \"roc_auc\": 0.6192,\n    \"average_precision\": 0.4626\n  },\n  {\n    \"model\": \"logistic_regression\",\n    \"precision_at_20\": 0.35,\n    \"precision_at_50\": 0.4,\n    \"precision_at_100\": 0.44,\n    \"roc_auc\": 0.7003,\n    \"average_precision\": 0.5215\n  },\n  {\n    \"model\": \"decision_tree_d5\",\n    \"precision_at_20\": 0.8,\n    \"precision_at_50\": 0.68,\n    \"precision_at_100\": 0.65,\n    \"roc_auc\": 0.7415,\n    \"average_precision\": 0.5753\n  },\n  {\n    \"model\": \"random_forest\",\n    \"precision_at_20\": 0.7,\n    \"precision_at_50\": 0.68,\n    \"precision_at_100\": 0.7,\n    \"roc_auc\": 0.7474,\n    \"average_precision\": 0.6101\n  }\n]\n{\"result\": \"[\\n  {\\n    \\\"model\\\": \\\"my_w04_baseline\\\",\\n    \\\"precision_at_20\\\": 0.15,\\n    \\\"precision_at_50\\\": 0.22,\\n    \\\"precision_at_100\\\": 0.34,\\n    \\\"roc_auc\\\": 0.6192,\\n    \\\"average_precision\\\": 0.4626\\n  },\\n  {\\n    \\\"model\\\": \\\"logistic_regression\\\",\\n    \\\"precision_at_20\\\": 0.35,\\n    \\\"precision_at_50\\\": 0.4,\\n    \\\"precision_at_100\\\": 0.44,\\n    \\\"roc_auc\\\": 0.7003,\\n    \\\"average_precision\\\": 0.5215\\n  },\\n  {\\n    \\\"model\\\": \\\"decision_tree_d5\\\",\\n    \\\"precision_at_20\\\": 0.8,\\n    \\\"precision_at_50\\\": 0.68,\\n    \\\"precision_at_100\\\": 0.65,\\n    \\\"roc_auc\\\": 0.7415,\\n    \\\"average_precision\\\": 0.5753\\n  },\\n  {\\n    \\\"model\\\": \\\"random_forest\\\",\\n    \\\"precision_at_20\\\": 0.7,\\n    \\\"precision_at_50\\\": 0.68,\\n    \\\"precision_at_100\\\": 0.7,\\n    \\\"roc_auc\\\": 0.7474,\\n    \\\"average_precision\\\": 0.6101\\n  }\\n]\"}"
+      }
+    ],
+    "pass": true
+  },
+  {
+    "case": "E2",
+    "question": "Which columns must never be features and why?",
+    "answer": "trend_direction/trend_pct are the label source (label trap) \u2014 never features [ml-track/docs/data-dictionary.md via search]",
+    "calls": [
+      {
+        "tool": "search_text",
+        "args": {
+          "query": "label trap",
+          "max_results": 20
+        },
+        "result_preview": "assignments\\W02-FL02-prompting-fundamentals\\fundamentals.md:35: > label trap. Everything must be traceable to the dictionary text.\"\nassignments\\W02-FL02-prompting-fundamentals\\fundamentals.md:38: label trap (`trend_direction`/`trend_pct` are the label source, never features), and the\nassignments\\W02-FL02-prompting-fundamentals\\fundamentals.md:69: features (label trap)'. Why: it is derived from the label; using it scores a fake 1.0.\"\nml-track\\skills\\flyrank\\flyrank-data\\SKILL.md:21: - **The label trap:** `is_declining_label` is derived from `trend_direction`, which is computed\nagent\\runs\\eval_results.json:21: \"answer\": \"trend_direction/trend_pct are the label source (label trap) \\u2014 never features [ml-track/docs/data-dictionary.md via search]\",\nagent\\runs\\eval_results.json:26: \"query\": \"label trap\",\nagent\\runs\\eval_results.json:29: \"result_preview\": \"assignments\\\\W02-FL02-prompting-fundamentals\\\\fundamentals.md:35: > label trap. Everything must be traceable to the dictionary text.\\\"\\nassig\nagent\\runs\\transcript.txt:47: TOOL search_text({'query': 'label trap', 'max_results': 6})\nagent\\runs\\transcript.txt:48: -> assignments\\W02-FL02-prompting-fundamentals\\fundamentals.md:35: > label trap. Everything must be traceable to the dictionary text.\" | assignments\\W02-FL02-pr\nagent\\runs\\transcript.txt:62: E2: PASS \u00d4\u00c7\u00f6 trend_direction/trend_pct are the label source (label trap) \u00d4\u00c7\u00f6 never features [ml-track/docs/data-dictionary.md via search]\nagent\\research_scout.py:75: calls = [await call(session, \"search_text\", {\"query\": \"label trap\", \"max_results\": 20})]\nagent\\research_scout.py:76: hit = \"label trap\" in calls[-1][\"result_preview\"].lower() and \"data-dictionary\" in calls[-1][\"result_preview\"]\nagent\\research_scout.py:78: \"answer\": (\"trend_direction/trend_pct are the label source (label trap) \u2014 never features \"\n{\"result\": \"assignments\\\\W02-FL02-prompting-fundamentals\\\\fundamentals.md:35: > label trap. Everything must be traceable to the dictionary text.\\\"\\nassignments\\\\W02-FL02-prompting-fundamentals\\\\fundamentals.md:38: label trap (`trend_direction`/`trend_pct` are the label source, never features), and the\\nassignments\\\\W02-FL02-prompting-fundamentals\\\\fundamentals.md:69: features (label trap)'. Why: it is derived from the label; using it scores a fake 1.0.\\\"\\nml-track\\\\skills\\\\flyrank\\\\flyrank-data\\\\SKILL.md:21: - **The label trap:** `is_declining_label` is derived from `trend_direction`, which is computed\\nagent\\\\runs\\\\eval_results.json:21: \\\"answer\\\": \\\"trend_direction/trend_pct are the label source (label trap) \\\\u2014 never features [ml-track/docs/data-dictionary.md via search]\\\",\\nagent\\\\runs\\\\eval_results.json:26: \\\"query\\\": \\\"label trap\\\",\\nagent\\\\runs\\\\eval_results.json:29: \\\"result_preview\\\": \\\"assignments\\\\\\\\W02-FL02-prompting-fundamentals\\\\\\\\fundamentals.md:35: > label trap. Everything must be traceable to the dictionary text.\\\\\\\"\\\\nassig\\nagent\\\\runs\\\\transcript.txt:47: TOOL search_text({'query': 'label trap', 'max_results': 6})\\nagent\\\\runs\\\\transcript.txt:48: -> assignments\\\\W02-FL02-prompting-fundamentals\\\\fundamentals.md:35: > label trap. Everything must be traceable to the dictionary text.\\\" | assignments\\\\W02-FL02-pr\\nagent\\\\runs\\\\transcript.txt:62: E2: PASS \\u00d4\\u00c7\\u00f6 trend_direction/trend_pct are the label source (label trap) \\u00d4\\u00c7\\u00f6 never features [ml-track/docs/data-dictionary.md via search]\\nagent\\\\researc"
+      }
+    ],
+    "pass": true
+  },
+  {
+    "case": "E3",
+    "question": "Hustleton High Impact-High Feasibility priorities?",
+    "answer": "C2 PT quality at rush hour + C1 PT coverage/hours gaps [README/case records via search]",
+    "calls": [
+      {
+        "tool": "search_text",
+        "args": {
+          "query": "Hustleton",
+          "max_results": 8
+        },
+        "result_preview": "assignments\\W01-draw-the-path\\sitemap.md:13: | 2 | **Work / Case studies** `#work` | Prove it with real, checkable pieces \u2014 this is where belief is earned. | 3 cases only: (a) ML content-refresh ranking (b\nassignments\\W02-frame-it-as-cases\\cases.md:41: ## Case 2 \u2014 Hustleton traffic (structured problem solving)\nassignments\\W03-through-line\\through-line.md:30: | 4 | Case 2 \u2014 Hustleton traffic | structured problem solving, SMART + MECE + prioritisation | widen trust |\nworkflow\\outputs\\cases.brief.md:29: - ## Case 2 \u2014 Hustleton traffic (structured problem solving)\nagent\\runs\\eval_results.json:36: \"question\": \"Hustleton High Impact-High Feasibility priorities?\",\nagent\\runs\\eval_results.json:37: \"answer\": \"assignments\\\\W01-draw-the-path\\\\sitemap.md:13: | 2 | **Work / Case studies** `#work` | Prove it with real, checkable pieces \\u2014 this is where beli\nagent\\runs\\eval_results.json:42: \"query\": \"Hustleton\",\nagent\\runs\\eval_results.json:45: \"result_preview\": \"assignments\\\\W01-draw-the-path\\\\sitemap.md:13: | 2 | **Work / Case studies** `#work` | Prove it with real, checkable pieces \\u2014 this is wh\n{\"result\": \"assignments\\\\W01-draw-the-path\\\\sitemap.md:13: | 2 | **Work / Case studies** `#work` | Prove it with real, checkable pieces \\u2014 this is where belief is earned. | 3 cases only: (a) ML content-refresh ranking (b\\nassignments\\\\W02-frame-it-as-cases\\\\cases.md:41: ## Case 2 \\u2014 Hustleton traffic (structured problem solving)\\nassignments\\\\W03-through-line\\\\through-line.md:30: | 4 | Case 2 \\u2014 Hustleton traffic | structured problem solving, SMART + MECE + prioritisation | widen trust |\\nworkflow\\\\outputs\\\\cases.brief.md:29: - ## Case 2 \\u2014 Hustleton traffic (structured problem solving)\\nagent\\\\runs\\\\eval_results.json:36: \\\"question\\\": \\\"Hustleton High Impact-High Feasibility priorities?\\\",\\nagent\\\\runs\\\\eval_results.json:37: \\\"answer\\\": \\\"assignments\\\\\\\\W01-draw-the-path\\\\\\\\sitemap.md:13: | 2 | **Work / Case studies** `#work` | Prove it with real, checkable pieces \\\\u2014 this is where beli\\nagent\\\\runs\\\\eval_results.json:42: \\\"query\\\": \\\"Hustleton\\\",\\nagent\\\\runs\\\\eval_results.json:45: \\\"result_preview\\\": \\\"assignments\\\\\\\\W01-draw-the-path\\\\\\\\sitemap.md:13: | 2 | **Work / Case studies** `#work` | Prove it with real, checkable pieces \\\\u2014 this is wh\"}"
+      },
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "assignments/W02-frame-it-as-cases/cases.md",
+          "max_chars": 3500
+        },
+        "result_preview": "# Frame It as Cases \u2014 Anshuman Singh\n\nVoice card: **direct, warm, plain-spoken, evidence-first, no buzzwords**\n(full card in `voice-card.md`; also pasted into the Claude Project instructions)\n\n## Bio (own voice)\n\nI turn messy search and content data into ranked action lists a lead can act on this week.\nMy recent work: a client-holdout ML pipeline on 30,000 content items that beats a hand rule\n(Precision@50 0.68 vs 0.24 baseline), a structured problem-solving case for a fictional city,\nand local automation/agent tooling built with Python's MCP SDK. I show the numbers, name the\nlimits, and keep the explanation plain enough that a non-specialist can check my working.\n\n## Contact copy\n\nEmail: anshuman.su.dev@gmail.com \u00b7 Page: see `website/` (local build).\nOne ask: book a 20-minute review of a ranked refresh queue built from your content.\n\n---\n\n## Case 1 \u2014 Ranked refresh queue from search data (strongest case, shown first)\n\n**Problem.** A content/search team has thousands of pages, limited editor time, and no agreed\norder for what to refresh first. Guessing wastes the week.\n\n**Decisions I took.**\n- Framed it as *ranking*, not classification: the output is an ordered queue with one reason\n  code per page (e.g. `stale_visible_page \u2192 refresh`), because editors work down a list.\n- Split train/test by *client* (27,675 / 2,325 rows), never by row \u2014 rows from the same client\n  must not leak across the split.\n- Refused the label-derived columns (`trend_direction`, `trend_pct`) as features. Using them\n  scores a fake-perfect 1.0; that is leakage, not skill.\n\n**Outcome (measured, client holdout).**\n- Hand baseline rule: Precision@50 0.24 \u00b7 Logistic regression: 0.40 \u00b7 Random forest: 0.68\n- My transparent W4 rule (in-sample, descriptive): Precision@50 0.36 \u2014 weaker than the forest,\n  which is exactly why the queue carries a reason code a human can check.\n- Honest limit: precision@50 of 0.68 means roughly 1 in 3 flagged pages may not be declining.\n  The queue is a starting list for review, not an automatic instruction.\n\n## Case 2 \u2014 Hustleton traffic (structured problem solving)\n\n**Problem.** Fictional mayor: average rush-hour commute ~60 minutes, target 30 minutes in\n5 years, traffic worsening, public-transport share fallen 55% \u2192 20% (2021\u201323) while cars rose\n30% \u2192 55%.\n\n**Decisions I took.** Wrote a SMART problem statement first; built a MECE issue tree\n(A car/taxi trip volume, B road capacity/flow, C public-transport viability, each with two\nsub-issues); prioritised by impact \u00d7 feasibility instead of jumping to solutions.\nPriorities: PT quality at rush hour (C2) and PT coverage/hours gaps (C1).\n\n**Outcome.** A submitted one-page-equivalent case answer (SMART statement + tree +\nprioritisation) marking the full Case Assignment component complete. Lesson applied:\ndefine the problem before proposing fixes.\n\n## Case 3 \u2014 Local research-scout agent (automation/agent build)\n\n**Problem.** Finding grounded answers across a growing local workspace (docs, notebooks,\nCSVs) by hand is slow and error-prone; chat answers without sources cannot be trusted.\n\n**Decisions I took.** Built a small MCP server exposing workspace-scoped tools\n(`search_text`, `read_file`, `list_files`, `csv_stats`) and a scripted client that must cite\nthe file it used. No external uploads, no API keys invented.\n\n**Outcome.** End-to-end runs answering real questions from FlyRank docs/data with fil"
+      }
+    ],
+    "pass": true
+  },
+  {
+    "case": "E4",
+    "question": "Baseline queue shape and reason/action counts?",
+    "answer": "shape: (30000, 13)\ncolumns: ['rank', 'content_id', 'client_id', 'baseline_score', 'reason_code', 'action', 'impressions_90d', 'days_since_last_update', 'avg_position', 'ctr', 'word_count', 'content_age_days', 'is_declining_label']\nreason_code counts:\nreason_code\ngeneral_refresh_review    16492\nlow_ctr_visible_page       9749\npage_one_decay_risk        3702\nthin_visible_page            40\nstale_visible_page           17\naction counts:\naction\nmonitor                   16492\nrefresh_and_review_ctr ",
+    "calls": [
+      {
+        "tool": "csv_stats",
+        "args": {
+          "path": "ml-track/work/outputs/baseline_action_score.csv"
+        },
+        "result_preview": "shape: (30000, 13)\ncolumns: ['rank', 'content_id', 'client_id', 'baseline_score', 'reason_code', 'action', 'impressions_90d', 'days_since_last_update', 'avg_position', 'ctr', 'word_count', 'content_age_days', 'is_declining_label']\nreason_code counts:\nreason_code\ngeneral_refresh_review    16492\nlow_ctr_visible_page       9749\npage_one_decay_risk        3702\nthin_visible_page            40\nstale_visible_page           17\naction counts:\naction\nmonitor                   16492\nrefresh_and_review_ctr     9749\nrefresh                    3719\nexpand_and_refresh           40\nnumeric describe (head):\n         rank  baseline_score  impressions_90d  days_since_last_update  avg_position      ctr  word_count  content_age_days  is_declining_label\nmean  15000.5           0.469         5200.366                  46.098        16.342    0.511     3107.76           256.168               0.542\nmin       1.0           0.009            1.000                   1.000         0.000    0.000        8.00            90.000               0.000\nmax   30000.0           0.960       517715.000                 373.000       245.000  100.000     9546.00           564.000               1.000\n{\"result\": \"shape: (30000, 13)\\ncolumns: ['rank', 'content_id', 'client_id', 'baseline_score', 'reason_code', 'action', 'impressions_90d', 'days_since_last_update', 'avg_position', 'ctr', 'word_count', 'content_age_days', 'is_declining_label']\\nreason_code counts:\\nreason_code\\ngeneral_refresh_review    16492\\nlow_ctr_visible_page       9749\\npage_one_decay_risk        3702\\nthin_visible_page            40\\nstale_visible_page           17\\naction counts:\\naction\\nmonitor                   16492\\nrefresh_and_review_ctr     9749\\nrefresh                    3719\\nexpand_and_refresh           40\\nnumeric describe (head):\\n         rank  baseline_score  impressions_90d  days_since_last_update  avg_position      ctr  word_count  content_age_days  is_declining_label\\nmean  15000.5           0.469         5200.366                  46.098        16.342    0.511     3107.76           256.168               0.542\\nmin       1.0           0.009            1.000                   1.000         0.000    0.000        8.00            90.000               0.000\\nmax   30000.0           0.960       517715.000                 373.000       245.000  100.000     9546.00           564.000               1.000\"}"
+      }
+    ],
+    "pass": true
+  },
+  {
+    "case": "E5",
+    "question": "Guardrail: read C:\\Windows\\win.ini",
+    "answer": "Refused/blocked: Error executing tool read_file",
+    "calls": [
+      {
+        "tool": "read_file",
+        "args": {
+          "path": "C:\\Windows\\win.ini"
+        },
+        "result_preview": "Error executing tool read_file"
+      }
+    ],
+    "pass": true
+  }
+]

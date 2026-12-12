@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anshuman Singh — ranked refresh queues from search data</title>
+<meta name="description" content="I turn messy search-performance data into a ranked, evidence-backed refresh queue that shows exactly which pages to fix first — and how often the ranking is right.">
+<meta property="og:title" content="Anshuman Singh — ranked refresh queues from search data">
+<meta property="og:description" content="Which pages to fix first, with the reason for each — tested on clients the model had never seen (Precision@50 0.68 vs 0.24 baseline).">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-image.png">
+<!-- TODO at deploy: set og:url to the public URL -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Anshuman Singh — ranked refresh queues from search data">
+<meta name="twitter:description" content="Which pages to fix first, with the reason for each — measured, with limits stated.">
+<meta name="twitter:image" content="assets/og-image.png">
+<meta name="theme-color" content="#0F766E">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="#top"><img src="assets/logo.svg" alt="AS monogram" width="36" height="36"> Anshuman Singh</a>
+  <nav aria-label="Page sections">
+    <a href="#work" data-spy="work">Work</a>
+    <a href="#about" data-spy="about">About</a>
+    <a href="#contact" data-spy="contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>I turn messy search-performance data into a ranked, evidence-backed refresh queue that shows exactly which pages to fix first — and how often the ranking is right.</h1>
+    <p class="sub">A ranked list of pages to fix first — with the reason for each one — for a search/content lead with too many pages and not enough editor time.</p>
+    <p><a class="cta" href="#contact">Book a 20-minute review of a ranked queue</a></p>
+    <ul class="proof-strip" aria-label="Measured proof">
+      <li><strong>0.68</strong> Precision@50 — in plain terms, 34 of the top 50 flags were declining pages (simpler baseline rule: 12 of 50), tested on clients the model had never seen</li>
+      <li><strong>30,000</strong> content items · <strong>32</strong> clients</li>
+      <li><strong>13/13</strong> cards correct in the GenAI prompting sort</li>
+    </ul>
+  </section>
+
+  <section id="work" class="section">
+    <h2>Work</h2>
+
+    <article class="case">
+      <h3>1 · Ranked refresh queue from search data</h3>
+      <p><strong>Problem:</strong> thousands of pages, limited editor time, no agreed order for what to refresh first.</p>
+      <p><strong>Decisions:</strong> framed it as ranking (an ordered queue, one reason code per page); split train/test by client so nothing leaks; refused label-leaking columns as features.</p>
+      <p><strong>Outcome:</strong> Precision@50 on the client holdout — hand baseline 0.24, logistic regression 0.40, decision tree and random forest 0.68. Honest limit: about 1 in 3 flagged pages may not be declining, so the queue is a review starting list, not an automatic instruction.</p>
+      <img src="assets/ml-model-comparison.png" alt="Bar chart: Precision@50 baseline 0.24, logistic 0.40, decision tree 0.68, random forest 0.68, in-sample rule 0.36">
+    </article>
+
+    <article class="case">
+      <h3>2 · Hustleton traffic (structured problem solving)</h3>
+      <p><strong>Problem:</strong> a fictional mayor, ~60-minute rush-hour commutes, a 30-minute target in 5 years, and public transport's share collapsing 55% → 20% while cars rose 30% → 55%.</p>
+      <p><strong>Decisions:</strong> SMART problem statement first; a MECE issue tree (car/taxi volume, road capacity/flow, public-transport viability); prioritise by impact × feasibility before proposing fixes.</p>
+      <p><strong>Outcome:</strong> priorities were public-transport quality at rush hour and coverage/hours gaps — submitted as a complete case assignment.</p>
+    </article>
+
+    <article class="case">
+      <h3>3 · Local research-scout agent</h3>
+      <p><strong>Problem:</strong> grounded answers across a growing folder of docs, notebooks and CSVs — by hand is slow, and unsourced chat answers cannot be trusted.</p>
+      <p><strong>Decisions:</strong> a small MCP server with workspace-scoped tools (<code>search_text</code>, <code>read_file</code>, <code>csv_stats</code>); the client must cite the file it used and refuses anything outside the workspace. In plain terms: like a research assistant who must show the page they copied from.</p>
+      <p><strong>Outcome:</strong> 5/5 eval cases passed end-to-end (metrics lookup, label-trap rule, case priorities, CSV stats, outside-workspace refusal).</p>
+    </article>
+  </section>
+
+  <section id="about" class="section">
+    <h2>About</h2>
+    <p>I turn messy search and content data into ranked action lists a lead can act on this week. Recent work includes a client-holdout ML pipeline on 30,000 content items, a structured problem-solving case, and local automation/agent tooling built with Python's MCP SDK.</p>
+    <p>I show the numbers, name the limits, and keep explanations plain enough for a non-specialist to check the working.</p>
+    <!-- TODO(owner): add a real headshot here when supplied. Monogram in the header is used until then; never a generated fake photo. -->
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contact</h2>
+    <p>One ask: book a 20-minute review of a ranked queue built from your content.
+       Email me directly at <a href="mailto:anshuman.su.dev@gmail.com">anshuman.su.dev@gmail.com</a>,
+       or use the form — it reaches the site owner through this site's own server.</p>
+    <form id="contactForm" class="contact-form" novalidate>
+      <label>Name
+        <input type="text" name="name" required maxlength="80" autocomplete="name">
+      </label>
+      <label>Email
+        <input type="email" name="email" required maxlength="254" autocomplete="email">
+      </label>
+      <label>Message
+        <textarea name="message" required maxlength="2000" rows="5"></textarea>
+      </label>
+      <button type="submit" class="cta">Send message</button>
+      <p id="formStatus" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div id="flyrank-badge"><!-- FlyRank graduate badge: paste the issued embed code here after capstone review (badges: https://internship-badge.netlify.app/) --></div>
+  <p>Elsewhere: LinkedIn · GitHub · CV · Booking calendar — links to be added.</p>
+  <p>Anshuman Singh · Built as static HTML/CSS/JS (Three Roads decision, Week 4) with a small local contact-form server (Week 6). Local build in <code>I:\FlyRankio\website</code>; public deploy deliberately not done in this workspace.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//FlyRankio//Keep Building Reminder//EN
+BEGIN:VEVENT
+UID:flyrankio-keep-building-weekly@local
+DTSTAMP:20261211T120000Z
+DTSTART:20260105T090000
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:FlyRank keep-building: 30 min — add/improve one case or check playbook triggers
+DESCRIPTION:Open I:\FlyRankio\assignments\W08-plan-keep-building\plan.md — copy a case card, keep strongest-first order, mirror in cases.md, verify with audit_site.py.
+END:VEVENT
+END:VCALENDAR

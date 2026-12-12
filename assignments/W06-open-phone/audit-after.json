@@ -1,0 +1,83 @@
+{
+  "links": [
+    {
+      "href": "#top",
+      "text": "Anshuman Singh",
+      "kind": "anchor",
+      "anchor_target_exists": true
+    },
+    {
+      "href": "#work",
+      "text": "Work",
+      "kind": "anchor",
+      "anchor_target_exists": true
+    },
+    {
+      "href": "#about",
+      "text": "About",
+      "kind": "anchor",
+      "anchor_target_exists": true
+    },
+    {
+      "href": "#contact",
+      "text": "Contact",
+      "kind": "anchor",
+      "anchor_target_exists": true
+    },
+    {
+      "href": "#contact",
+      "text": "Book a 20-minute review of a ranked queue",
+      "kind": "anchor",
+      "anchor_target_exists": true
+    },
+    {
+      "href": "mailto:anshuman.su.dev@gmail.com",
+      "text": "anshuman.su.dev@gmail.com",
+      "kind": "mailto",
+      "anchor_target_exists": null
+    }
+  ],
+  "images": [
+    {
+      "src": "assets/logo.svg",
+      "exists": true,
+      "bytes": 320
+    },
+    {
+      "src": "assets/ml-model-comparison.png",
+      "exists": true,
+      "bytes": 66287,
+      "dimensions": [
+        1440,
+        736
+      ]
+    }
+  ],
+  "meta": {
+    "description": true,
+    "og:title": true,
+    "og:description": true,
+    "og:image": true,
+    "og:type": true,
+    "twitter:card": true,
+    "theme-color": true
+  },
+  "checks": {
+    "nav_touch_min_height_44px": true,
+    "focus_visible_rule": true,
+    "reduced_motion_rule": true,
+    "form_present": true,
+    "form_inputs": 3,
+    "labels_for_inputs": 3,
+    "input_font_16px": true,
+    "anchors_all_valid": true
+  },
+  "contrast_ratios": {
+    "ink_on_paper": 16.85,
+    "white_on_teal_button": 5.47,
+    "teal_on_paper": 5.2,
+    "muted_on_paper": 7.18,
+    "amber_text_on_paper": 4.77,
+    "amber_brand_large_only": 3.03
+  }
+}

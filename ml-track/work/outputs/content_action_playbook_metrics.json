@@ -1,0 +1,23 @@
+{
+  "queue_rows": 30000,
+  "reasons_all": {
+    "general_refresh_review": 16492,
+    "low_ctr_visible_page": 9749,
+    "page_one_decay_risk": 3702,
+    "thin_visible_page": 40,
+    "stale_visible_page": 17
+  },
+  "reasons_top200": {
+    "low_ctr_visible_page": 140,
+    "page_one_decay_risk": 44,
+    "general_refresh_review": 14,
+    "thin_visible_page": 1,
+    "stale_visible_page": 1
+  },
+  "priority_counts": {
+    "Monitor": 29814,
+    "Standard": 145,
+    "High": 41
+  },
+  "label_column_dropped": true
+}

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+website/data/
+agent/runs/transcript.txt
+ml-track/data/processed/
+ml-track/work/outputs/*.csv
+*.parquet
+*.zip
+*.tar
+*.tar.gz
+*.feather

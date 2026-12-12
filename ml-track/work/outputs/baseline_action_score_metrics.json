@@ -1,0 +1,11 @@
+{
+  "rows": 30000,
+  "score_formula": {
+    "visibility": 0.45,
+    "staleness": 0.35,
+    "position_opportunity": 0.2
+  },
+  "precision_at_50_in_sample_descriptive": 0.36,
+  "precision_at_20_in_sample_descriptive": 0.2,
+  "label_derived_inputs_used": []
+}

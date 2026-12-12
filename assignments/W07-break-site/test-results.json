@@ -1,0 +1,140 @@
+{
+  "port": 9551,
+  "data_dir": "C:\\Users\\SystemSu\\AppData\\Local\\Temp\\flyrankio-test-data-pap8rmlf",
+  "results": [
+    {
+      "case": "valid submission",
+      "status": 201,
+      "expected": 201,
+      "pass": true,
+      "detail": "",
+      "body": {
+        "ok": true,
+        "id": "7fa956af"
+      }
+    },
+    {
+      "case": "empty name",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "detail": "",
+      "body": {
+        "ok": false,
+        "error": "name is required",
+        "field": "name"
+      }
+    },
+    {
+      "case": "bad email",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "detail": "",
+      "body": {
+        "ok": false,
+        "error": "invalid email address",
+        "field": "email"
+      }
+    },
+    {
+      "case": "garbage long message (2001 chars)",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "detail": "",
+      "body": {
+        "ok": false,
+        "error": "message too long (2000 max)",
+        "field": "message"
+      }
+    },
+    {
+      "case": "oversized body >16KB",
+      "status": 413,
+      "expected": 413,
+      "pass": true,
+      "detail": "",
+      "body": {
+        "ok": false,
+        "error": "body too large (16KB max)"
+      }
+    },
+    {
+      "case": "wrong content-type",
+      "status": 415,
+      "expected": 415,
+      "pass": true,
+      "detail": "",
+      "body": {
+        "ok": false,
+        "error": "Content-Type must be application/json"
+      }
+    },
+    {
+      "case": "GET on POST endpoint",
+      "status": 405,
+      "expected": 405,
+      "pass": true,
+      "detail": "",
+      "body": {
+        "ok": false,
+        "error": "method not allowed \u2014 use POST"
+      }
+    },
+    {
+      "case": "double-submit identical (fast)",
+      "status": 409,
+      "expected": 409,
+      "pass": true,
+      "detail": "",
+      "body": {
+        "ok": false,
+        "error": "duplicate submission (same message just received)"
+      }
+    },
+    {
+      "case": "XSS payload stored as inert data",
+      "status": 201,
+      "expected": 201,
+      "pass": true,
+      "detail": "",
+      "body": {
+        "ok": true,
+        "id": "a02139ad"
+      }
+    },
+    {
+      "case": "home page has form + OG meta",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "detail": "",
+      "body": {
+        "raw": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Anshuman Singh \u2014 ranked refresh queues from search data</titl"
+      }
+    },
+    {
+      "case": "stats endpoint counts",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "detail": "",
+      "body": {
+        "ok": true,
+        "counts": {
+          "page_views": 1,
+          "submissions": 2
+        }
+      }
+    },
+    {
+      "case": "stored records check",
+      "pass": true,
+      "stored_emails": [
+        "test@example.com",
+        "xss@example.com"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "input": "README.md",
+    "output": "workflow\\outputs\\README.brief.md",
+    "seconds": 0.002,
+    "words": 600,
+    "flags": [],
+    "manual_estimate_minutes": 15.0
+  },
+  {
+    "input": "assignments\\W02-frame-it-as-cases\\cases.md",
+    "output": "workflow\\outputs\\cases.brief.md",
+    "seconds": 0.002,
+    "words": 644,
+    "flags": [],
+    "manual_estimate_minutes": 15.0
+  },
+  {
+    "input": "assignments\\W03-consistency-not-talent\\consistency.md",
+    "output": "workflow\\outputs\\consistency.brief.md",
+    "seconds": 0.001,
+    "words": 453,
+    "flags": [],
+    "manual_estimate_minutes": 15.0
+  },
+  {
+    "input": "assignments\\W01-FL01-workflow-audit\\workflow-audit.md",
+    "output": "workflow\\outputs\\workflow-audit.brief.md",
+    "seconds": 0.001,
+    "words": 956,
+    "flags": [],
+    "manual_estimate_minutes": 15.0
+  },
+  {
+    "input": "ml-track\\docs\\data-dictionary.md",
+    "output": "workflow\\outputs\\data-dictionary.brief.md",
+    "seconds": 0.002,
+    "words": 1662,
+    "flags": [],
+    "manual_estimate_minutes": 15.0
+  }
+]

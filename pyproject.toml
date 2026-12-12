@@ -1,0 +1,24 @@
+[project]
+name = "flyrankio"
+version = "0.1.0"
+description = "FlyRank internship local workspace (Week 1-5). No uploads/submissions - everything stays local."
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scikit-learn>=1.4",
+    "matplotlib>=3.8",
+    "reportlab>=4.0",
+    "duckdb>=1.0",
+    "huggingface_hub>=0.24",
+    "jupyter>=1.0",
+    "nbconvert>=7.16",
+    "ipykernel>=6.29",
+    "pillow>=10.4",
+    "mcp>=1.2",
+    "httpx>=0.27",
+    "pypdf>=7.3.1",
+]
+
+[tool.uv]
+package = false
