@@ -26,7 +26,6 @@ session corroborates: `POST /api/contact 201`, `GET /api/stats 200`.
 
 - Title + meta description present; OG/Twitter/theme-color added Week 6 (audit before:
   all missing → after: all present); social image `assets/og-image.png` (1200×630, 47 KB);
-  favicon present. Search-my-own-name and external speed tests require the public deploy
 - Local weights: chart PNG 66 KB, OG image 47 KB, connective texture 53 KB, SVGs <1 KB;
   page + assets served 200 with no oversized images (audit). Local response is instant;
   a deployed PageSpeed run remains to be done at launch.

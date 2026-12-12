@@ -663,7 +663,6 @@ For action-taking systems, this matters because:
 
 | Concept | Meaning |
 |---|---|
-| Intervention | A change deliberately applied to the system |
 | Treatment | The action being tested |
 | Control | The comparison group without the treatment |
 | Treatment effect | Difference caused by the treatment |

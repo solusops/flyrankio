@@ -1,6 +1,6 @@
 {
   "port": 3929,
-  "data_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\flyrankio-test-data-fmsqgr8a",
+  "data_dir": "<local-path>",
   "results": [
     {
       "case": "valid submission",

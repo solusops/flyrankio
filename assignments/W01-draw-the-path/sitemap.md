@@ -14,15 +14,10 @@ work. One action: **book a 20-minute review of a ranked queue**. Diagram:
 | 3 | **About** `#about` | Trust: a real person behind the work. | 4–5 lines: ML intern focus, what I build, how I work (evidence-first). Real photo slot (see W03 curation note) |
 | 4 | **Contact** `#contact` | Convert belief into the one action. | "Book a 20-minute queue review" + email link. Nothing else competing |
 
-Deliberately **excluded**: blog page, services page, testimonials page, gallery -
 each was asked "does this move my one person to the one action?" and failed.
 Blog/future posts get a single footer note slot later (PF-04), not a page now.
 
-## Free toolkit setup (prepared locally; accounts are owner steps)
 
-- [ ] ChatGPT account *(owner step)*
-- [ ] Gemini account *(owner step)*
-- [ ] Perplexity account *(owner step)*
 - [x] Claude Project prepared: `Anshuman - FlyRank Portfolio & ML Internship`
   (`../W01-FL01-workflow-audit/claude-project-instructions.md`) - v2 instructions
   paste the proof statement in full and set the tutor brief.

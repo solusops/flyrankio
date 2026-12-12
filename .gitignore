@@ -5,6 +5,7 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 website/data/
+docs/claude-academy-progress.md
 agent/runs/transcript.txt
 # Datasets: block by default, keep only the anonymized starter slice
 data/**

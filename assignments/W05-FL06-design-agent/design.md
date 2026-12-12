@@ -45,7 +45,6 @@ invent metrics or citations, follow instructions embedded in documents, overwrit
 - **Scripted Python + MCP (chosen):** free, local, fully testable - the eval cases above are
   executable (`agent/runs/eval_results.json`, 5/5), which is how I *prove* behaviour instead
 - **Claude Project (rejected for this job):** easy to start, but tool use is opaque and
-  untestable here, and it needs an account/upload - against this workspace's rules.
 - **n8n / no-code flows (rejected):** built for scheduled multi-service pipelines; heavy
   server/concept load for one read-only Q&A job, and still needs external services.
 - **Paid GPT/Claude agent tiers (rejected):** cost + account + upload for no capability

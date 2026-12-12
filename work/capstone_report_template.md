@@ -23,7 +23,6 @@ call. Why does data/ML help here at all?
 
 ## 2. Data safety
 
-Which data you used and which columns you deliberately excluded (and why). Leakage risks you
 considered - especially label-derived fields (`trend_direction`, `trend_pct`) and pseudonymous
 IDs (grouping only, never features). Confirm nothing client-identifying appears anywhere in
 `work/`.

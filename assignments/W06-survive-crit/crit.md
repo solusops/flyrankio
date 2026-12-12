@@ -25,7 +25,6 @@ defending anything, then sorted and fixed.
 | Placeholder profile links sitting in the contact flow | Removed from Contact; Contact is now one ask + direct email + working form. Placeholders moved to a quiet footer "Elsewhere" line |
 | No way to act without emailing | Working contact form added (Week-6 backend) - the crit's "make the one action one click" |
 
-**Nice-to-have - deferred deliberately:** a blog/posts section (would dilute the one
 action), testimonials (none invented; one to be requested from a mentor), a real headshot
 (monogram until supplied), testimonial/logos strip, dark/light toggle (Chrome forced
 dark rendering observed is the browser's theme, not a page defect).

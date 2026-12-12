@@ -65,7 +65,6 @@ output: short answer, every factual claim carrying a [path] citation
 
 ## AI transparency
 
-Built with an AI assistant in this workspace (code, docs, eval cases). Every claim was
 checked by execution: the eval harness above, the Week-6/7 contact-form break tests
 (12/12), and notebook re-runs (`errors=[]`). Where the assistant's first version failed
 (search self-hits, preview truncation), the failures and fixes are logged in

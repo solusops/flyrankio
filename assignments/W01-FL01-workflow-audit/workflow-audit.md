@@ -56,8 +56,6 @@ Required free toolkit and local-first status (no accounts were created from this
 
 - [ ] Claude account - *account step left for the owner; nothing uploaded*
 - [ ] ChatGPT account - *account step left for the owner*
-- [ ] Anthropic Academy - *enrol in "AI Fluency: Framework & Foundations", complete ≥ module 1* (owner step)
-- [x] Local AI workflow ready: this workspace + uv/Python toolchain (`.venv`)
 - [x] Claude Project configuration prepared (below) - paste into Claude Projects when the account step is done
 
 Evidence substitute for the portal-requested screenshot: `claude-project-instructions.md`

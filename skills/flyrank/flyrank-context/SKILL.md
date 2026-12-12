@@ -28,7 +28,6 @@ yet. The intern capstone lives exactly in that gap.
    directional / decision-support - never "we predicted Google's algorithm." Your work follows
    the same claim discipline.
 
-**The data provenance in one line.** Google Search Console + Google Analytics land in BigQuery,
 sync daily, aggregate into warehouse tables, and ship to interns as a pseudonymized public-safe
 release (details in the flyrank-data skill).
 

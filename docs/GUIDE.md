@@ -65,7 +65,6 @@ pages appear in both train and test. When you evaluate your own models, use the 
 
 ## 3. Committed vs regenerated
 
-Git deliberately ignores most of what the pipeline writes (`data/processed/`, `outputs/*.json`,
 `outputs/refresh_queue.csv`, the PDF). Only three example outputs are committed so you can see
 the target shape before running anything. If `git status` stays quiet after a pipeline run,
 nothing is wrong - that's the design: **code and reports go in git, data and generated

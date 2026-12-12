@@ -1,7 +1,6 @@
 # PF-04 - How the web finds my page (DNS walkthrough, plain words)
 
 Status: the site is built locally in `website/` and served/tested on localhost.
-Publishing it on a free host with my own name is deliberately **not done** in this
 is understood rather than skipped silently.
 
 ## The journey of one visit, step by step

@@ -185,7 +185,6 @@ When you open a table, sort every column into one of these buckets before you mo
 
 FlyRank's product computes rule-based decision flags and combined scores with hand-tuned SQL - things like `health_score`, `needs_ctr_fix`, `is_quick_win`, a `priority_score`, and an `action_type`. Those are how the live app decides which pages to surface.
 
-Those product decisions are deliberately **not** in your data. Your data ships observable search and engagement signals, plus transparent derived buckets (tiers, `trend_direction`, `trend_pct`, ctr, rates) - and nothing else. This is on purpose, so you discover signal from evidence instead of accidentally copying the product's own answers.
 
 Here is why this matters so much: if you feed the product's own decision into your model, the model just learns to copy that decision. The score looks great, but you discovered nothing - the answer was already in the input. That trap is called a **circular result**. So build only from observable signals (things that were true BEFORE anyone decided anything), and let your model find its own signal.
 

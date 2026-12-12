@@ -62,7 +62,6 @@ your limitations - it's a choice, not a crime, but hiding it is.
 
 ## How to verify
 
-- Deliberately ADD a leaky feature and watch the score jump toward 1.0 - if it doesn't, your
   test harness itself is broken. Then remove it and keep the honest number.
 - Swap your random split for a grouped split and report both numbers. If you can't explain the
   gap, you're not done.

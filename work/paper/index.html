@@ -33,7 +33,6 @@ footer{border-top:1px solid var(--line);padding:24px 20px;color:#4b5563;font-siz
 </section>
 
 <section><h2>2. Data</h2>
-<p>Starter release <code>content_refresh_anonymized.csv</code>: 30,000 rows × 44 columns; grain is one pseudonymised content item × client over a trailing-90-day window with a 30-day trend comparison; 32 clients. Rates are stored ×100. <code>avg_position = 0</code> means no data (1,205 rows); scroll/AI rates can exceed 100 by construction. Excluded, deliberately: the 78.8M-row warehouse fact table (gated - no token exists in this local workspace, so warehouse SQL prepared in Week 3 was never run); the final-month <code>_sample</code> from any label-logic development; and label-derived columns from the feature set (below). Nothing client-identifying (names, domains, URLs, queries, titles) appears anywhere in this paper.</p>
 </section>
 
 <section><h2>3. Methodology</h2>

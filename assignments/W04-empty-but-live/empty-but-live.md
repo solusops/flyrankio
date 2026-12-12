@@ -10,7 +10,6 @@ confirm on a phone; drop identity/cases/content map into the Claude Project.
 - Behaviour verified in a real browser at scrollY 1671: header pinned (top = 0),
   `scrolled` shadow class on, "Work" nav link underlined by the scrollspy.
 - Responsive: `@media (max-width:640px)` rules in `style.css`; a physical-phone check is
-  only possible after the (not-taken) public deploy - recorded as a pending step, with the
   exact deploy instructions in `assignments/W05-PF04-personal-website/dns-walkthrough.md`.
 
 **Claude Project drop-in:** identity style note + voice card appended to

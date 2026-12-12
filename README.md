@@ -42,8 +42,3 @@ uv run python tools/test_contact_form.py
 uv run python tools/audit_site.py
 uv run python tools/build_paper.py
 ```
-
-## Data credit
-
-Built on the FlyRank ML Internship dataset. Starter code from
-`github.com/flyrank-bih/flyrank-ml-internship-starter`, flattened into this repo.
